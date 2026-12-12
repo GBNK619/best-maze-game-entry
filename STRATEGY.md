@@ -91,3 +91,4 @@ cover first and a HUD second:
 - Accessibility: an `aria-live` status line narrates objectives, pickups,
   warnings, and results; the canvas is focusable with control instructions
   in its label.
+Validation: dossier builds locally (MAKEFUN_OUTPUT_DIR), 4 screenshots 1280x800 under 256KiB, poses start/play/map/end seed 7.
