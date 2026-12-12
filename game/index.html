@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="The Lantern Cartographer — carry a lantern through a dark stone labyrinth, chart the corridors as you go, gather three brass seals, and unseal the glowing gate.">
+  <title>The Lantern Cartographer</title>
+  <style>
+    /* The whole game is drawn on one full-viewport canvas.
+       No external assets, fonts, or network requests: system fonts only. */
+    :root {
+      color-scheme: dark;
+      --ink: #e8ddc4;
+      --ink-dim: #a99e83;
+      --panel: rgba(13, 16, 22, 0.82);
+      --panel-edge: rgba(216, 178, 106, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #07090d;
+    }
+
+    body {
+      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      color: var(--ink);
+    }
+
+    #game {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      background: #07090d;
+      cursor: crosshair;
+      touch-action: none;
+      outline: none;
+    }
+
+    #game:focus-visible {
+      outline: 2px solid rgba(255, 196, 96, 0.8);
+      outline-offset: -2px;
+    }
+
+    /* Screen-reader-only narration of game events (aria-live). Sighted
+       feedback is the canvas toast; this must never overlay the footer. */
+    #status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      clip-path: inset(50%);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .noscript {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+      color: var(--ink);
+      background: #07090d;
+    }
+  </style>
+</head>
+<body>
+  <canvas
+    id="game"
+    tabindex="0"
+    role="application"
+    aria-label="The Lantern Cartographer. Use W A S D or the arrow keys to walk, or click a corridor to pathfind there. Collect three brass seals to unseal the exit gate. Press M to mute."
+  ></canvas>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <noscript>
+    <div class="noscript">
+      <p>The Lantern Cartographer needs JavaScript to light its lantern.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
