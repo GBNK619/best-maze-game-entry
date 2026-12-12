@@ -1,3 +1,19 @@
+// The Lantern Cartographer — entry point for this maze-game submission.
+// The playable game lives entirely under game/: index.html is the page shell,
+// and src/ holds plain ES modules (main.js for loop/input/state, maze.js for
+// seeded generation and pathfinding, render.js for the canvas and HUD,
+// audio.js for WebAudio-synthesised sound, rng.js for deterministic random).
+// It runs offline with no network calls and no external assets: you explore
+// three fogged depths by lantern light, collect three brass seals on each to
+// unseal the teal exit gate, and watch oil, timer, and step count as you go.
+// This file only hands the entry in: it copies game/ and screenshots/ beside
+// it into the output directory, then asks vendor/makefun-game.ts to write
+// dossier.json there (MAKEFUN_OUTPUT_DIR overrides /output for local runs).
+// To play locally, serve game/ with any static server, e.g.
+// `python3 -m http.server 8000 --directory game`, then open localhost:8000;
+// WASD/arrows or a mouse click moves, M opens the charted map.
+// Screenshots use deterministic poses: ?shot=start|play|map|end&seed=7.
+
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
